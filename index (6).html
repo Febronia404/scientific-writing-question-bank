@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdf7f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Scientific Writing Question Bank · RON</title>
+<style>
+  :root{
+    --bg:#FCF2F6; --card:#FFFFFF; --ink:#2A1E24; --muted:#7A6270; --line:#F0D8E2;
+    --accent:#C9427E; --accent-d:#A62F63; --ok:#0F7A5A; --ok-bg:#DCF3E9; --ok-line:#9FDCC5;
+    --no:#B3261E; --no-bg:#FCE3E0; --no-line:#F0B9B3; --soft:#FAE7EF;
+    --font-ui:'IBM Plex Sans Arabic','Segoe UI',Tahoma,system-ui,-apple-system,sans-serif;
+    --font-code:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#150E12; --card:#20161C; --ink:#F3E6EB; --muted:#B79FA9; --line:#3B2A33;
+      --accent:#FF9BC0; --accent-d:#FFC0D6; --ok:#4FD6A3; --ok-bg:#12372B; --ok-line:#2A6B54;
+      --no:#FF8F82; --no-bg:#412220; --no-line:#6B3A35; --soft:#2A1D24;
+      color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  .doors{display:grid;gap:10px;margin-top:4px}
+  .door{display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;color:inherit}
+  .door:hover{border-color:var(--accent)}
+  .door .dt{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px;font-weight:700;line-height:1.35}
+  .door .dn{font-family:var(--font-code);font-size:12.5px;color:var(--muted);background:var(--soft);
+    border-radius:99px;padding:1px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .door .dd{font-size:12.5px;color:var(--muted);line-height:1.45}
+  .cards{display:grid;gap:9px}
+  .cards .row{height:100%}
+  @media (min-width:700px){
+    .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  .crumb{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font-size:13px;color:var(--muted)}
+  .crumb button{background:none;border:0;padding:0;color:var(--accent);font-weight:700;cursor:pointer;font-size:14px}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink); min-height:100vh;
+    font-family:var(--font-ui); font-size:16px; line-height:1.6;
+    -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
+  }
+  .wrap{max-width:540px;margin:0 auto;padding:14px 14px 46px}
+  .brand{display:flex;align-items:center;gap:11px;margin:4px 2px 14px}
+  .logo{
+    width:46px;height:46px;border-radius:15px;flex:none;
+    background:var(--accent);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.6px;
+    box-shadow:none
+  }
+  h1{font-size:18px;margin:0;letter-spacing:.1px}
+  .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+  h2.sec{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    margin:22px 4px 9px;font-weight:700}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:0 8px 20px rgba(190,150,160,.10)}
+  .pad{padding:13px 14px}
+  .stack{display:flex;flex-direction:column;gap:9px}
+  button{font:inherit;color:inherit}
+  .row{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 15px;
+    text-align:left;cursor:pointer;transition:transform .06s ease, box-shadow .12s ease;
+    -webkit-user-select:none;user-select:none
+  }
+  .row:active{transform:scale(.988)}
+  .row .t{display:block;font-size:14.5px;font-weight:600;line-height:1.35}
+  .row .s{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+  .count{font-size:12px;color:var(--muted);white-space:nowrap;flex:none;
+    background:var(--soft);border-radius:999px;padding:4px 9px}
+  .count.done{background:#eaf6ef;color:#2f7d5d}
+  .primary{
+    background:linear-gradient(150deg,#e8a3b4,#d9849b);color:#fff;border:none;
+    box-shadow:0 10px 22px rgba(217,132,155,.32);font-weight:700;font-size:15.5px
+  }
+  .primary .s{color:rgba(255,255,255,.88)}
+  .primary .count{background:rgba(255,255,255,.22);color:#fff}
+  .ghost{background:var(--soft);border-color:var(--line)}
+  .tip{font-size:11.5px;color:var(--muted);text-align:center;margin:18px 8px 0;line-height:1.6}
+  .flower{font-size:15px}
+
+  /* quiz */
+  .qtop{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+  .back{
+    width:38px;height:38px;flex:none;border-radius:12px;border:1px solid var(--line);background:#fff;
+    display:grid;place-items:center;font-size:17px;cursor:pointer
+  }
+  .bar{flex:1;height:9px;border-radius:999px;background:#f3ded7;overflow:hidden}
+  .bar > i{display:block;height:100%;border-radius:999px;
+    background:linear-gradient(90deg,#eeb4c3,#d9849b);transition:width .25s ease}
+  .qn{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .chip{display:inline-block;font-size:11px;color:var(--accent-d);background:#fbe9ee;
+    border-radius:999px;padding:4px 10px;margin-bottom:10px}
+  .qnum{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--accent);
+    border-radius:8px;padding:3px 8px;margin-bottom:9px;letter-spacing:.03em}
+  .qtext{font-size:16.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+  .live{font-size:11.5px;color:var(--muted);margin:-2px 0 10px;font-variant-numeric:tabular-nums}
+  .exp{margin-top:9px;font-size:13.5px;line-height:1.55;color:#5b4a4d;white-space:pre-wrap}
+  pre.code{margin:12px 0 2px;padding:11px 12px;background:#2f2a2b;color:#f4ece9;border-radius:12px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    font-size:12.5px;line-height:1.5;overflow-x:auto;direction:ltr;text-align:left;white-space:pre;
+    -webkit-overflow-scrolling:touch}
+  pre.code code{font:inherit;color:inherit;white-space:pre}
+
+  /* wide screens: keep the phone layout untouched, give laptops room */
+  @media (min-width:900px){
+    .wrap{max-width:1040px;padding:24px 24px 64px}
+    .brand{margin:6px 2px 18px}
+    .logo{width:52px;height:52px;border-radius:16px;font-size:13.5px}
+    h1{font-size:22px}
+    .sub{font-size:13.5px}
+    h2.sec{font-size:12.5px;margin:26px 6px 10px}
+    .stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .stack > .row.primary{grid-column:1 / -1}
+    .row{padding:15px 17px}
+    .row .t{font-size:15.5px}
+    .row .s{font-size:12px}
+    .pad{padding:22px 26px}
+    .qtext{font-size:18px;max-width:46em}
+    .opts{max-width:680px}
+    .opt{padding:14px 16px}
+    pre.code{font-size:13.5px;padding:14px 16px;max-height:460px;overflow:auto}
+    .fb{max-width:720px}
+    .ans,.exp,.note{max-width:680px}
+    .score .big{font-size:52px}
+    .score .ring{width:112px;height:112px}
+    .score .ring > span{width:88px;height:88px;font-size:22px}
+    .wrongitem{max-width:760px}
+    .tip{max-width:680px;margin-left:auto;margin-right:auto}
+    .next{max-width:420px}
+    .actions{max-width:420px}
+  }
+  .qimg{display:block;width:100%;height:auto;border-radius:14px;margin:12px 0 2px;border:1px solid var(--line)}
+  .opts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .opt{
+    display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;
+    background:#fff;border:1.6px solid var(--line);border-radius:16px;padding:14px 14px;
+    font-size:15px;line-height:1.42;cursor:pointer;min-height:56px;
+    transition:background .15s ease,border-color .15s ease,transform .06s ease
+  }
+  .opt:active{transform:scale(.99)}
+  .opt .k{
+    flex:none;width:24px;height:24px;border-radius:8px;background:var(--soft);color:var(--muted);
+    font-size:12.5px;font-weight:700;display:grid;place-items:center;margin-top:1px
+  }
+  .opt.correct{background:var(--ok-bg);border-color:var(--ok-line)}
+  .opt.correct .k{background:var(--ok);color:#fff}
+  .opt.wrong{background:var(--no-bg);border-color:var(--no-line)}
+  .opt.wrong .k{background:var(--no);color:#fff}
+  .opt.dim{opacity:.62}
+  .opt.locked{cursor:default}
+  .fb{margin-top:14px;border-radius:16px;padding:13px 14px;border:1px solid var(--line);background:var(--soft)}
+  .fb.good{background:var(--ok-bg);border-color:var(--ok-line)}
+  .fb.bad{background:var(--no-bg);border-color:var(--no-line)}
+  .ar{direction:rtl;text-align:right;
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Geeza Pro",system-ui,sans-serif;
+    font-size:15.5px;line-height:1.6}
+  .ans{margin-top:9px;font-size:14px;line-height:1.45;direction:ltr;text-align:left;
+    border-top:1px dashed rgba(0,0,0,.12);padding-top:9px}
+  .ans b{color:var(--ok)}
+  .note{margin-top:9px;font-size:12.5px;line-height:1.5;color:var(--muted);
+    border-left:3px solid var(--line);padding-left:9px}
+  .next{
+    margin-top:14px;width:100%;border:none;border-radius:16px;padding:16px;
+    background:linear-gradient(150deg,#e8a3b4,#d9849b);color:#fff;font-weight:700;font-size:16px;
+    box-shadow:0 10px 22px rgba(217,132,155,.30);cursor:pointer
+  }
+  .grade{display:flex;gap:9px;margin-top:11px}
+  .grade button{flex:1;border-radius:14px;padding:13px 8px;font-weight:700;font-size:14px;
+    border:1.6px solid var(--line);background:#fff;cursor:pointer}
+  .grade .yes{border-color:var(--ok-line);background:var(--ok-bg);color:#2f7d5d}
+  .grade .nope{border-color:var(--no-line);background:var(--no-bg);color:#b34747}
+  .reveal-btn{margin-top:14px;width:100%;border:1.6px dashed #e2bcc6;background:#fff;
+    border-radius:16px;padding:15px;font-weight:700;font-size:15px;color:var(--accent-d);cursor:pointer}
+
+  /* results */
+  .score{text-align:center;padding:22px 16px 18px}
+  .score .big{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1.05}
+  .score .big small{font-size:19px;font-weight:600;color:var(--muted)}
+  .score .pct{font-size:13px;color:var(--muted);margin-top:4px}
+  .ring{margin:0 auto 12px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(var(--accent) var(--p), #f3ded7 0);}
+  .ring > span{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;
+    font-size:19px;font-weight:800}
+  .wrongitem{border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:#fff;margin-bottom:8px}
+  .wrongitem .qq{font-size:13.5px;line-height:1.45;font-weight:600}
+  .wrongitem .mm{font-size:12.5px;line-height:1.5;margin-top:7px;color:var(--muted)}
+  .wrongitem .mm b{color:#2f7d5d;font-weight:700}
+  .wrongitem .mm s{color:#b34747;text-decoration:none}
+  .actions{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+  .hidden{display:none}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  /* one palette: no hardcoded pinks left over from the old skin */
+  .row{background:var(--card)}
+  .card{background:var(--card)}
+  .row.primary{background:var(--accent);background-image:none}
+  .count.done{background:var(--ok-bg);color:var(--ok)}
+  .back,.qn{background:var(--card)}
+  .bar{background:var(--soft)}
+  .bar i{background:var(--accent);background-image:none}
+  .chip{background:var(--soft);color:var(--accent-d)}
+  .next{background:var(--accent);background-image:none}
+  .grade button{background:var(--card)}
+  .grade .yes{color:var(--ok)}
+  .grade .nope{color:var(--no)}
+  .reveal-btn{border-color:var(--line);background:var(--card)}
+  .score .ring{background:conic-gradient(var(--accent) var(--p), var(--soft) 0)}
+  .score .ring > span{background:var(--card)}
+  .wrongitem{background:var(--card)}
+  .wrongitem .mm b{color:var(--ok)}
+  .wrongitem .mm s{color:var(--no)}
+  .opt.correct{background:var(--ok-bg);border-color:var(--ok)}
+  .opt,.row,.back{background:var(--card)}
+  .qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+  .srcchip{font-size:12px;line-height:1.4;color:var(--accent-d);background:var(--soft);
+    border:1px solid var(--line);border-radius:99px;padding:2px 10px;max-width:100%;overflow-wrap:anywhere}
+  .lecchip{font-size:12px;line-height:1.4;font-weight:600;color:var(--accent-d);background:var(--card);
+    border:1px solid var(--accent);border-radius:99px;padding:2px 10px;white-space:nowrap}
+  .lecchip.none{font-weight:400;color:var(--muted);background:transparent;border:1px dashed var(--line);white-space:normal}
+  .lecchip.tap{cursor:pointer;font-family:inherit;padding:3px 11px}
+  .lecchip.tap:active{transform:scale(.98)}
+  .slidebox{border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin:0 0 12px;background:var(--soft)}
+  .slidebox .sbh{font-size:13px;font-weight:600;color:var(--accent-d)}
+  .slidebox .sbn{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+  .okc{color:var(--ok);font-weight:600}
+  .noc{color:var(--no);font-weight:600}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-top:12px}
+  .pbar{display:flex;height:5px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:7px}
+  .pbar i{display:block;height:100%}
+  .pbar .ok{background:var(--ok)}
+  .pbar .no{background:var(--no)}
+  .opt.wrong{background:var(--no-bg);border-color:var(--no)}
+  pre.code{background:#1E1418;color:#F3E7EC}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const DATA = {"sets":[{"id":"exam-bank","grp":"exam","ord":1,"title":"Scientific Writing exam bank","sub":"the exam bank on your study site","src":"Scientific Writing exam bank"},{"id":"lec-1","grp":"lec","ord":1,"title":"Written from the book - Chapter 1","sub":"with the slide pinned","src":"Written from the book - Chapter 1"}],"lects":[{"id":"l1","name":"Chapter 1 of the book","sub":"the written questions, with the slide pinned"},{"id":"l3","name":"Lecture 3","sub":"the lecture your exam bank is filed under"}],"qs":[{"i":298737,"s":"exam-bank","n":"1","q":"Which structure is most commonly used for empirical research articles in the sciences?","c":null,"o":["AIMRD","IMRaD","IRDaM","MIRAD"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":131826,"s":"exam-bank","n":"2","q":"The abstract of a scientific paper should primarily:","c":null,"o":["Review the entire literature in depth","Present methods only","Summarize objectives, key methods, main results, and conclusions","List all references used"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":471388,"s":"exam-bank","n":"3","q":"Which section typically states the research question or hypothesis?","c":null,"o":["Discussion","Introduction","Results","Acknowledgments"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":281767,"s":"exam-bank","n":"4","q":"In the Methods section, the most appropriate verb tense is usually:","c":null,"o":["Present","Past","Future","Imperative"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":822380,"s":"exam-bank","n":"5","q":"Which best describes the role of the Results section?","c":null,"o":["Interpret the meaning of findings","Present analyzed data objectively","Discuss limitations and implications","Describe prior work"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":182548,"s":"exam-bank","n":"6","q":"A good scientific title should be:","c":null,"o":["Vague but catchy","Overly long with many clauses","Concise and informative","Written as a question only"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":307499,"s":"exam-bank","n":"7","q":"Keywords in a manuscript are mainly used to:","c":null,"o":["Increase word count","Aid indexing and discoverability","Replace the abstract","Summarize all methods"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":707469,"s":"exam-bank","n":"8","q":"Which of the following is considered plagiarism?","c":null,"o":["Citing and quoting text with quotation marks","Paraphrasing with proper citation","Using another's text or ideas without attribution","Citing more than five sources"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":435705,"s":"exam-bank","n":"9","q":"Self-plagiarism refers to:","c":null,"o":["Citing one's previous work","Reusing substantial parts of one's published text without disclosure","Publishing in open access journals","Using preprints"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":186111,"s":"exam-bank","n":"10","q":"Which section typically includes details such as instruments, software, and statistical tests?","c":null,"o":["Introduction","Methods","Discussion","Conclusion"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":256306,"s":"exam-bank","n":"11","q":"In the Discussion, authors should primarily:","c":null,"o":["Report raw data","Repeat the abstract","Interpret findings in the context of prior literature","List all instruments used"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":985368,"s":"exam-bank","n":"12","q":"Which citation style uses numbered references in the text?","c":null,"o":["APA","Harvard","Vancouver/IEEE","MLA"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":178358,"s":"exam-bank","n":"13","q":"A DOI is primarily used to:","c":null,"o":["Measure journal quality","Provide a persistent link to a digital object","Indicate open access status","List author affiliations"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":170518,"s":"exam-bank","n":"14","q":"Which is an example of hedging language appropriate in scientific writing?","c":null,"o":["Absolutely proves","Might suggest","Undoubtedly demonstrates","Irrefutably shows"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":846318,"s":"exam-bank","n":"15","q":"The first time an acronym appears in the text, best practice is to:","c":null,"o":["Use the acronym only","Spell out the term followed by the acronym in parentheses","Avoid acronyms completely","Define it in the conclusion"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":605100,"s":"exam-bank","n":"16","q":"Which figure file format is typically preferred for high-quality line art in submissions?","c":null,"o":["TIFF/EPS","JPEG (low resolution)","GIF","BMP"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":347630,"s":"exam-bank","n":"17","q":"Error bars on a graph most commonly represent:","c":null,"o":["The total sample size","Means only","A measure of variability (e.g., SD or SEM)","The p-value"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":956110,"s":"exam-bank","n":"18","q":"Which is an unethical practice in publishing?","c":null,"o":["Registering a clinical trial","Sharing data upon request","Duplicate submission to two journals simultaneously","Disclosing conflicts of interest"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":429236,"s":"exam-bank","n":"19","q":"According to common authorship criteria (e.g., ICMJE), authorship requires:","c":null,"o":["Only funding acquisition","Substantial contributions and responsibility for the work","Proofreading only","Administrative support only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":443309,"s":"exam-bank","n":"20","q":"A literature review should primarily:","c":null,"o":["Summarize unrelated studies without synthesis","Identify gaps and position the current study","List all studies chronologically","Replace the Methods section"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":936623,"s":"exam-bank","n":"21","q":"Which reporting guideline is most associated with randomized controlled trials?","c":null,"o":["PRISMA","STROBE","CONSORT","CARE"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":625099,"s":"exam-bank","n":"22","q":"PRISMA is a guideline for reporting:","c":null,"o":["Animal experiments","Systematic reviews and meta-analyses","Case reports","Qualitative studies"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":460533,"s":"exam-bank","n":"23","q":"The PICO framework is often used to formulate:","c":null,"o":["Inclusion criteria","Research questions in clinical research","Statistical models","Figure captions"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":779319,"s":"exam-bank","n":"24","q":"Which term describes data fabrication?","c":null,"o":["Altering images without disclosure","Making up data that were never collected","Reanalyzing data","Using a different statistical test"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":871647,"s":"exam-bank","n":"25","q":"A conflict of interest statement should:","c":null,"o":["Be omitted if none exist","Describe any relationships that could influence the work","Be placed only in the cover letter","List only funding sources"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":206317,"s":"exam-bank","n":"26","q":"Which section commonly includes limitations of the study?","c":null,"o":["Title","Introduction","Methods","Discussion/Conclusion"],"a":3,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":811674,"s":"exam-bank","n":"27","q":"Effect sizes are reported to:","c":null,"o":["Replace p-values","Quantify the magnitude of an effect","Ensure normality","Increase word count"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":425860,"s":"exam-bank","n":"28","q":"Confidence intervals primarily communicate:","c":null,"o":["Exact truth","Precision around an estimate","Sample size only","Effect size category"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":362180,"s":"exam-bank","n":"29","q":"In-text citations like (Smith, 2020) are characteristic of:","c":null,"o":["Vancouver","IEEE","APA/Harvard author–year","Numeric footnote systems only"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":920328,"s":"exam-bank","n":"30","q":"The purpose of a cover letter to the journal editor is to:","c":null,"o":["Repeat the manuscript","Explain fit, novelty, and compliance with journal scope","Request expedited acceptance","Provide reviewer names as mandatory"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":585596,"s":"exam-bank","n":"31","q":"Which is the best practice for numbers in scientific text?","c":null,"o":["Never use numerals","Use SI units and be consistent","Spell all numbers regardless of size","Mix units for emphasis"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":391445,"s":"exam-bank","n":"32","q":"An appropriate statement in a Data Availability section is:","c":null,"o":["Data are private and will never be shared","Data available on reasonable request or in a repository with a DOI","Data destroyed immediately after analysis","Data will be shared only with coauthors"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":140815,"s":"exam-bank","n":"33","q":"Which best differentiates Results from Discussion?","c":null,"o":["Results interpret; Discussion reports","Results report; Discussion interprets","Both report only","Both interpret only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":528714,"s":"exam-bank","n":"34","q":"A good figure legend should:","c":null,"o":["Be a full mini-paper","Enable understanding without reading the main text in detail","Contain references only","Omit units"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":378116,"s":"exam-bank","n":"35","q":"Which peer review model conceals reviewer identities from authors?","c":null,"o":["Open review","Double-blind","Single-blind (reviewer blind)","Single-blind (author blind)"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":663860,"s":"exam-bank","n":"36","q":"Which statement about preprints is most accurate?","c":null,"o":["They are the final version of record","They are publicly shared manuscripts before peer review","They cannot receive DOIs","They are always unethical"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":286843,"s":"exam-bank","n":"37","q":"Open access that involves immediate free access on the publisher’s site is commonly termed:","c":null,"o":["Green OA","Gold OA","Black OA","Diamond only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":478568,"s":"exam-bank","n":"38","q":"Green open access typically refers to:","c":null,"o":["Publishing in a subscription journal and self-archiving a version","Paying APCs on publisher site","Posting only paywalled PDFs illegally","Publishing data only"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":273578,"s":"exam-bank","n":"39","q":"Which section should include inclusion and exclusion criteria?","c":null,"o":["Abstract","Introduction","Methods","References"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":428179,"s":"exam-bank","n":"40","q":"Randomization primarily enhances:","c":null,"o":["External validity","Internal validity by reducing selection bias","Aesthetics of figures","Length of manuscript"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":400377,"s":"exam-bank","n":"41","q":"Blinding participants and/or assessors aims to reduce:","c":null,"o":["Sampling error","Measurement and performance bias","Publication bias","Attrition"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":656761,"s":"exam-bank","n":"42","q":"The CONSORT flow diagram summarizes:","c":null,"o":["Study hypotheses","Participant flow through a randomized trial","Peer review outcomes","Statistical assumptions"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":941079,"s":"exam-bank","n":"43","q":"For photographs and micrographs, many journals recommend a minimum resolution of about:","c":null,"o":["72 dpi","150 dpi","300 dpi","50 dpi"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":545334,"s":"exam-bank","n":"44","q":"Which practice is often termed 'salami slicing'?","c":null,"o":["Publishing a concise abstract","Fragmenting one study into multiple minimal papers","Using too many figures","Citing excessive references"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":766909,"s":"exam-bank","n":"45","q":"A good Introduction typically ends with:","c":null,"o":["A detailed methods description","The study aims and/or hypotheses","The full list of references","An exhaustive history"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":980819,"s":"exam-bank","n":"46","q":"The phrase 'the study proves' is generally discouraged because:","c":null,"o":["Proof is rarely achievable in empirical science; evidence supports or suggests","Editors dislike the word","It increases word count","It is informal slang"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":775177,"s":"exam-bank","n":"47","q":"In tables, units should be placed:","c":null,"o":["In the table title only","In column headers or next to values for clarity","Not shown at all","In the footnotes only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":654747,"s":"exam-bank","n":"48","q":"Which is the best approach when adapting a figure from another source?","c":null,"o":["Use without permission if cited","Obtain permission and credit the source","Redraw without citation","Change colors only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":822432,"s":"exam-bank","n":"49","q":"Replicability refers to:","c":null,"o":["Obtaining consistent results using the same data and methods","Obtaining consistent results by independent data collection","The ability to repeat a paragraph","Peer reviewers agreeing"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":528864,"s":"exam-bank","n":"50","q":"Reproducibility refers to:","c":null,"o":["Independent data collection","Obtaining the same results using the original data and code","Exact duplication of figures","Copy editing"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":859787,"s":"exam-bank","n":"51","q":"Which of the following best practice belongs to the Abstract?","c":null,"o":["Include citations extensively","Report specific, key numerical results when possible","Discuss all limitations exhaustively","Describe every instrument model number"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":219134,"s":"exam-bank","n":"52","q":"Which statement about journal 'scope' is correct?","c":null,"o":["Irrelevant; any topic fits any journal","Manuscripts should match the journal’s aims and audience","Scope applies only to review articles","Scope is determined after acceptance"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":790610,"s":"exam-bank","n":"53","q":"Predatory journals often:","c":null,"o":["Are indexed in reputable databases with rigorous review","Provide transparent APCs and policies","Promise unrealistically rapid acceptance and have unclear editorial boards","Belong to scholarly societies"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":911080,"s":"exam-bank","n":"54","q":"The Acknowledgments section is used to:","c":null,"o":["List author contributions","Thank contributors who do not meet authorship criteria and acknowledge funding","Disclose conflicts of interest","Describe limitations"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":276009,"s":"exam-bank","n":"55","q":"Which of the following is the best practice for equations in text?","c":null,"o":["Embed as low-res images","Use equation editors and define symbols at first use","Type with random spacing","Avoid numbering"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":223553,"s":"exam-bank","n":"56","q":"When reporting p-values, a recommended practice is to:","c":null,"o":["Write p=0.0000","Report exact p-values (e.g., p=0.032) when possible","Report only whether p<0.05","Round to integers"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":848271,"s":"exam-bank","n":"57","q":"Which statement about significant figures is most appropriate?","c":null,"o":["Report as many digits as possible","Match significant digits to measurement precision","Always use three decimals","Use different precision per group"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":340743,"s":"exam-bank","n":"58","q":"The ORCID iD helps researchers by:","c":null,"o":["Acting as a plagiarism checker","Providing a unique identifier that disambiguates authors","Replacing email addresses","Determining impact factor"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":321354,"s":"exam-bank","n":"59","q":"The best place to describe statistical assumptions and tests is the:","c":null,"o":["Abstract","Discussion","Methods (and briefly in Results)","References"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":545261,"s":"exam-bank","n":"60","q":"A graphical abstract is intended to:","c":null,"o":["Replace the text abstract completely","Visually summarize the study for quick understanding","Provide raw data","Display author photos"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":959542,"s":"exam-bank","n":"61","q":"Which is the most appropriate way to handle non-significant findings?","c":null,"o":["Omit them from the paper","Report them transparently and discuss possible explanations","Label them as errors","Convert them to significant via p-hacking"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":224164,"s":"exam-bank","n":"62","q":"Which is true about reference lists?","c":null,"o":["They should include only works cited in the text","They should include everything read","They can include personal communications without notation","They must be in alphabetical order for all styles"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":488445,"s":"exam-bank","n":"63","q":"Which of the following belongs in the Supplementary Material?","c":null,"o":["Key results needed for understanding","Extra datasets, detailed methods, or additional figures","The study aims","Primary conclusions"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":122380,"s":"exam-bank","n":"64","q":"A data dictionary typically contains:","c":null,"o":["Raw p-values only","Variable names, definitions, and coding schemes","Only figure captions","Authorship order"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":941872,"s":"exam-bank","n":"65","q":"Which is a hallmark of clear scientific writing?","c":null,"o":["Long, complex sentences with many clauses","Precise language and logical flow","Metaphors and rhetorical questions","Colloquial expressions"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":987061,"s":"exam-bank","n":"66","q":"In author–year styles, et al. is used when:","c":null,"o":["The work has two authors","There are three or more authors (depending on style)","There is no author","The author is anonymous"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":141567,"s":"exam-bank","n":"67","q":"The corresponding author is primarily responsible for:","c":null,"o":["Paying APCs only","Handling manuscript submission and communication with the journal","Writing the Abstract","Assigning DOIs"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":508329,"s":"exam-bank","n":"68","q":"Which statement about 'limitations' is best?","c":null,"o":["Avoid mentioning them","Acknowledge them and discuss their impact on interpretation","List them without context","Move them to Supplementary only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":765421,"s":"exam-bank","n":"69","q":"Which practice helps ensure reproducibility?","c":null,"o":["Using proprietary, undisclosed code","Providing code and data in a public repository when possible","Deleting raw data after publication","Using ambiguous variable names"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":270908,"s":"exam-bank","n":"70","q":"When should you cite a secondary source?","c":null,"o":["When the primary source is inaccessible and you clearly indicate secondary citation","When you prefer shorter papers","When the primary source is available","To avoid reading the original paper"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":503586,"s":"exam-bank","n":"71","q":"Which term refers to unjustified selective reporting of positive results?","c":null,"o":["Publication bias","Performance bias","Detection bias","Recall bias"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":803590,"s":"exam-bank","n":"72","q":"The CONSORT checklist primarily aims to improve:","c":null,"o":["Statistical power","Transparency and completeness of reporting trials","Journal impact factors","Peer reviewer speed"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":541630,"s":"exam-bank","n":"73","q":"Which is appropriate for citing datasets?","c":null,"o":["List only the repository name","Cite with creators, year, title, version, repository, and DOI","Cite as personal communication","Do not cite datasets"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":310623,"s":"exam-bank","n":"74","q":"A research question that is 'SMART' is:","c":null,"o":["Subjective, Massive, Abstract, Random, Timeless","Specific, Measurable, Achievable, Relevant, Time-bound","Scientific, Meaningful, Accurate, Robust, True","Simple, Manageable, Annotated, Repeated, Tested"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":272576,"s":"exam-bank","n":"75","q":"Which practice reduces ambiguity?","c":null,"o":["Using undefined pronouns","Placing modifiers far from the terms they modify","Using parallel structure for similar items","Switching tense frequently"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":787605,"s":"exam-bank","n":"76","q":"A null hypothesis (H0) generally posits:","c":null,"o":["There is an effect/difference","No effect or difference","The study is significant","Randomization is impossible"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":549382,"s":"exam-bank","n":"77","q":"Which plot is commonly used to summarize effect sizes in a meta-analysis?","c":null,"o":["Histogram","Forest plot","Scatter plot","Violin plot"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":125647,"s":"exam-bank","n":"78","q":"A PRISMA flow diagram typically reports:","c":null,"o":["Sample size calculations","Records identified, screened, included, and reasons for exclusion","Statistical test assumptions","Funding sources"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":588473,"s":"exam-bank","n":"79","q":"Which is best practice for units and symbols?","c":null,"o":["Invent unit symbols","Use SI units and italicize variables (not unit symbols)","Capitalize all units","Mix unit systems"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":915109,"s":"exam-bank","n":"80","q":"A statement of ethical approval should appear in:","c":null,"o":["Introduction only","Methods and/or a dedicated Ethics section","References","Appendix only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":518924,"s":"exam-bank","n":"81","q":"In clinical studies, trial registration numbers are typically reported in:","c":null,"o":["Title only","Abstract and Methods","References","Acknowledgments only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":568370,"s":"exam-bank","n":"82","q":"Which is the most suitable place to describe protocol deviations?","c":null,"o":["Abstract","Methods/Results with explanation","Title","Cover letter only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":177379,"s":"exam-bank","n":"83","q":"The term 'hybrid' open access usually indicates:","c":null,"o":["All articles are OA","Some articles can be OA for a fee in a subscription journal","No OA option","OA only for data papers"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":759998,"s":"exam-bank","n":"84","q":"COPE primarily provides:","c":null,"o":["Statistical software","Ethics guidance for editors and publishers","Manuscript templates","Impact factor rankings"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":314438,"s":"exam-bank","n":"85","q":"An erratum typically corrects:","c":null,"o":["Major misconduct","Minor errors introduced after publication","Authorship disputes only","Retractions"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":741608,"s":"exam-bank","n":"86","q":"A retraction is issued when:","c":null,"o":["Formatting is inconsistent","Serious issues invalidate the findings or ethics are breached","The title is too long","A figure needs color correction"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":389161,"s":"exam-bank","n":"87","q":"Which is the best practice for selecting a journal?","c":null,"o":["Aim for any journal with the highest impact factor regardless of fit","Match scope, audience, indexing, and aims to the manuscript","Pick journals with the fastest promises only","Choose journals that accept any topic"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":130905,"s":"exam-bank","n":"88","q":"In a response to reviewers, authors should:","c":null,"o":["Ignore minor comments","Respond point-by-point with polite, evidence-based changes","Argue without revising","Resubmit without a letter"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":101996,"s":"exam-bank","n":"89","q":"Visibility of research can be improved by:","c":null,"o":["Using obscure titles","Depositing accepted manuscripts in repositories, sharing preprints, and using keywords","Avoiding conferences","Removing abstracts"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":783060,"s":"exam-bank","n":"90","q":"Which feature is typical of a structured abstract?","c":null,"o":["No subheadings","Subsections like Background, Methods, Results, Conclusion","Figures included","First-person narrative only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":920360,"s":"exam-bank","n":"91","q":"Which is an appropriate way to cite software used in analysis?","c":null,"o":["Do not cite software","Cite software name, version, and source per journal guidance","Only mention in Acknowledgments","Describe in Discussion only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":973662,"s":"exam-bank","n":"92","q":"A good conclusion section should:","c":null,"o":["Introduce new methods","Overstate claims","Briefly restate main findings and implications without new data","Repeat the abstract verbatim"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":713472,"s":"exam-bank","n":"93","q":"Which should be avoided when designing figures?","c":null,"o":["Readable fonts and consistent scales","Color choices inaccessible to color-blind readers","Clear legends","Axes with units"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":469992,"s":"exam-bank","n":"94","q":"The term 'power' in study design refers to:","c":null,"o":["Probability of Type I error","Probability of correctly rejecting a false null hypothesis","Probability of Type II error","Effect size magnitude"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":157464,"s":"exam-bank","n":"95","q":"Which is most accurate about p-hacking?","c":null,"o":["Transparent pre-registration prevents it","It is recommended for rapid publication","It is an advanced teaching method","It has no ethical implications"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":524908,"s":"exam-bank","n":"96","q":"An Abstract should typically avoid:","c":null,"o":["Key numerical results","Acronyms not defined","Clear objectives","Main conclusions"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":259977,"s":"exam-bank","n":"97","q":"Which statement about author contributions is best?","c":null,"o":["They are optional everywhere","Contribution statements (e.g., CRediT taxonomy) improve transparency","Only first and last authors matter","Funding determines authorship"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":637297,"s":"exam-bank","n":"98","q":"Using reference managers (e.g., Zotero, Mendeley) helps to:","c":null,"o":["Avoid reading papers","Automate accurate citation formatting and deduplication","Write the results","Create figures"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":718502,"s":"exam-bank","n":"99","q":"A 'running title' is:","c":null,"o":["A subtitle for figures","A short title used in journal page headers","A hidden keyphrase list","A mandatory part of all papers"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":228121,"s":"exam-bank","n":"100","q":"Which practice improves clarity when reporting statistics?","c":null,"o":["Mixing decimal places","Reporting test statistic, degrees of freedom, and p-value","Omitting test names","Using symbols without definitions"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":134590,"s":"exam-bank","n":"101","q":"IRB approval is most relevant to studies that:","c":null,"o":["Use only public weather data","Involve human participants or identifiable data","Use simulated datasets only","Analyze prime numbers"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":903927,"s":"exam-bank","n":"102","q":"Informed consent is generally:","c":null,"o":["Unnecessary if data are de-identified after collection","Required before enrolling human participants, with approved waiver exceptions","Only for clinical trials","Replaced by author approval"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":577890,"s":"exam-bank","n":"103","q":"Which is the best reason to include a limitations subsection?","c":null,"o":["To reduce reviewer workload","To demonstrate critical appraisal and guide future research","To blame data collectors","To lower expectations"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":739995,"s":"exam-bank","n":"104","q":"Which statement about tables is best?","c":null,"o":["Use vertical lines heavily","Keep tables concise, with clear headings and footnotes as needed","Mix units within columns","Use merged cells arbitrarily"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":395864,"s":"exam-bank","n":"105","q":"A hypothesis should be:","c":null,"o":["Vague and unfalsifiable","Specific and testable","Hidden from readers","Identical to conclusions"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":954833,"s":"exam-bank","n":"106","q":"Which is not a typical element of a research paper title?","c":null,"o":["Main variables or topic","Study design (when helpful)","Humorous puns unrelated to content","Population or context (when relevant)"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":500460,"s":"exam-bank","n":"107","q":"Which practice is appropriate for citing personal communications?","c":null,"o":["Include in reference list without permission","Cite in text with permission; not always listed in references","Never cite in any form","List as a dataset"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":561737,"s":"exam-bank","n":"108","q":"Which best describes 'impact factor'?","c":null,"o":["A measure of individual article quality","Average citations to recent articles in a journal","The journal acceptance rate","Peer review speed"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":237346,"s":"exam-bank","n":"109","q":"External validity refers to:","c":null,"o":["Causal inference within the study sample","Generalizability of findings to other settings or populations","Internal consistency of measures","Statistical significance"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":357236,"s":"exam-bank","n":"110","q":"Which is the preferred way to write species names on first mention?","c":null,"o":["H. sapiens","Homo Sapiens","Homo sapiens (italicized)","Homo sapiens (all caps)"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":800612,"s":"exam-bank","n":"111","q":"Which statement about capitalization in titles is correct?","c":null,"o":["All journals require Title Case","Follow the journal’s style (Title Case or sentence case) consistently","Always use ALL CAPS","Never capitalize proper nouns"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":705076,"s":"exam-bank","n":"112","q":"Best practice for reporting software versions is to:","c":null,"o":["Omit versions","Report exact version numbers to ensure reproducibility","Describe only vendor name","Leave to Supplementary only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":899199,"s":"exam-bank","n":"113","q":"A common cause of desk rejection is:","c":null,"o":["Perfect scope match","Clear writing","Poor fit with journal scope or instructions for authors ignored","Adequate ethics approval"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":566074,"s":"exam-bank","n":"114","q":"Which statement about 'conclusion' vs 'abstract conclusions' is best?","c":null,"o":["They can contradict","They should be aligned; the main conclusion should be consistent across sections","The abstract can claim more","The conclusion should introduce new data"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":746812,"s":"exam-bank","n":"115","q":"In a figure, asterisks (*) are commonly used to indicate:","c":null,"o":["Sample size","Significance levels","Units","Author contributions"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":976257,"s":"exam-bank","n":"116","q":"Which is a good practice for citations within figure captions?","c":null,"o":["Avoid citations always","Include citations when figures are adapted or previous findings referenced","List all references","Place citations only in footnotes"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":972563,"s":"exam-bank","n":"117","q":"The 'References' section should be formatted:","c":null,"o":["According to the journal’s specified style","However the author prefers","Alphabetically always","By date newest to oldest only"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":759772,"s":"exam-bank","n":"118","q":"Which statement about qualitative research reporting is most accurate?","c":null,"o":["Methods detail is less important","Reflexivity and sampling approach should be described","Only statistics matter","IRB approval is not applicable"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":843442,"s":"exam-bank","n":"119","q":"A good running text avoids:","c":null,"o":["Parallel structure","Dangling modifiers","Defined terms","Logical paragraphs"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":301997,"s":"exam-bank","n":"120","q":"Which of the following should be included in a good cover letter?","c":null,"o":["Reasons the journal must accept","Explanation of novelty and fit; confirmation of exclusivity and ethics compliance","Reviewer threats","Unrelated personal details"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":389497,"s":"exam-bank","n":"121","q":"Which statement about data sharing embargoes is correct?","c":null,"o":["They are forbidden","They may be allowed with justification and journal/policy compliance","They replace citations","They are required for all studies"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":598782,"s":"exam-bank","n":"122","q":"Which metric is best to judge an individual article’s influence?","c":null,"o":["Journal impact factor","Article-level metrics (citations, Altmetrics)","Publisher size","APC amount"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":349392,"s":"exam-bank","n":"123","q":"Which of these is a red flag for image manipulation?","c":null,"o":["Documented adjustments with raw data available","Undisclosed cloning or splicing altering scientific meaning","Adjusting brightness linearly","Providing original files"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":443624,"s":"exam-bank","n":"124","q":"Which section is the best place to state primary and secondary outcomes?","c":null,"o":["Introduction","Methods","Results","Conclusion"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":295677,"s":"exam-bank","n":"125","q":"A typical number of keywords requested by journals is around:","c":null,"o":["1","2–5","10–15","20"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":869447,"s":"exam-bank","n":"126","q":"Which statement about confidence intervals (CIs) is best?","c":null,"o":["Narrower CIs indicate more precision","Wider CIs always mean larger effects","CIs replace p-values entirely","CIs are unrelated to sample size"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":755832,"s":"exam-bank","n":"127","q":"When reporting means and variability, a good format is:","c":null,"o":["Mean (IQR)","Mean ± SD (or median [IQR] when non-normal)","Mean only","SD only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":378165,"s":"exam-bank","n":"128","q":"Which is the best practice for sharing code?","c":null,"o":["Share screenshots","Provide a versioned repository with documentation and license","Describe in text only","Email upon request only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":578076,"s":"exam-bank","n":"129","q":"Which of the following is an example of a research limitation?","c":null,"o":["Appropriate sample size","Possible selection bias due to convenience sampling","Robust randomization","Validated instruments"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":650285,"s":"exam-bank","n":"130","q":"Which is a correct statement about 'et al.' in reference lists?","c":null,"o":["Always list all authors","Follow style; some styles use et al. after a certain number of authors","Never use et al.","Use et al. for two authors"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":508964,"s":"exam-bank","n":"131","q":"In quantitative studies, a Type I error (α) is:","c":null,"o":["Failing to reject a false null hypothesis","Incorrectly rejecting a true null hypothesis","Using the wrong test","A formatting error"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":326217,"s":"exam-bank","n":"132","q":"In quantitative studies, a Type II error (β) is:","c":null,"o":["Failing to reject a false null hypothesis","Incorrectly rejecting a true null hypothesis","Failing to reject a false null (false negative)","Choosing wrong units"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":901696,"s":"exam-bank","n":"133","q":"Which is the most accurate statement about abstracts and references?","c":null,"o":["Abstracts typically avoid citations unless necessary","Abstracts must include all references","Abstracts can be entirely citations","References go only in the abstract"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":309283,"s":"exam-bank","n":"134","q":"Which is recommended for reporting randomization procedures?","c":null,"o":["State 'participants were randomized' with no detail","Describe sequence generation and allocation concealment","Omit blinding details","Report only in Supplementary"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":442352,"s":"exam-bank","n":"135","q":"In tables, '—' (em dash) should be used to indicate:","c":null,"o":["Zero","Not applicable or not available (as per journal style)","Significance","Mean ± SD"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":899357,"s":"exam-bank","n":"136","q":"Which of the following is an appropriate use of first person in scientific writing?","c":null,"o":["To express opinions","To clarify author actions (e.g., 'We performed a sensitivity analysis') when allowed by style","To add emphasis","To tell anecdotes"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":280922,"s":"exam-bank","n":"137","q":"A well-crafted research objective is typically placed at the end of:","c":null,"o":["Results","Methods","Introduction","References"],"a":2,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":166565,"s":"exam-bank","n":"138","q":"Which is the most accurate about word limits?","c":null,"o":["They are suggestions only","Journals have strict limits for abstracts and main text; follow instructions","They apply only to abstracts","They apply only to figures"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":839757,"s":"exam-bank","n":"139","q":"Which statement about structured data availability is correct?","c":null,"o":["Plain statements suffice","Providing repository links/DOIs enhances reproducibility","Only raw data matter","Data should not be described"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":382779,"s":"exam-bank","n":"140","q":"What is the main purpose of the 'Background' in an abstract?","c":null,"o":["To report p-values","To set context and the problem addressed","To list all methods","To show conclusions"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":786007,"s":"exam-bank","n":"141","q":"Which is best practice for abbreviations in titles?","c":null,"o":["Use as many as possible","Avoid unless widely known or required","Always include acronyms","Define acronyms in the title"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":344024,"s":"exam-bank","n":"142","q":"Which of these belongs in a 'Limitations' paragraph?","c":null,"o":["Funding details","Potential measurement error impacting results","Reviewer names","Cover letter text"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":711837,"s":"exam-bank","n":"143","q":"The 'Methods' should be described with enough detail so that:","c":null,"o":["Peer reviewers can skim","Another researcher could replicate the study","Readers can enjoy the prose","Editors can count words"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":324438,"s":"exam-bank","n":"144","q":"Which approach to numbers is most consistent?","c":null,"o":["Switching between decimal separators","Using the same formatting and units throughout","Mixing commas and periods arbitrarily","Dropping leading zeros"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":343856,"s":"exam-bank","n":"145","q":"Which is true about 'et al.' usage in text?","c":null,"o":["It stands for 'and colleagues' and usage depends on style rules","It means 'and others' but is never used","It replaces the first author’s name","It is used only in footnotes"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":745669,"s":"exam-bank","n":"146","q":"A good 'Keywords' list should:","c":null,"o":["Repeat words already in the title only","Include indexing terms readers would search for","Use uncommon synonyms only","List author names"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":158278,"s":"exam-bank","n":"147","q":"Which best practice applies to reporting missing data?","c":null,"o":["Ignore missingness","Describe extent and handling (e.g., imputation)","Delete all missing observations silently","Report only complete cases"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":280706,"s":"exam-bank","n":"148","q":"The 'Funding' statement should:","c":null,"o":["List nothing","Specify funders and grant numbers if applicable","Discuss limitations","Describe methods"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":656102,"s":"exam-bank","n":"149","q":"Which sentence best avoids anthropomorphism?","c":null,"o":["'The study proves that…'","'The results show that…'","'The table argues that…'","'The paper believes that…'"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":742773,"s":"exam-bank","n":"150","q":"In a meta-analysis, heterogeneity is often quantified by:","c":null,"o":["Pearson r","I² statistic","Odds ratio","Mean difference"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":933983,"s":"exam-bank","n":"151","q":"Which is a typical element of a 'Limitations and Future Work' section?","c":null,"o":["Claims of perfection","Suggestions for further research to address identified gaps","Eliminating references","Adding unrelated results"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":294101,"s":"exam-bank","n":"152","q":"To minimize bias in observational studies, authors should:","c":null,"o":["Avoid describing confounders","Use appropriate adjustment methods and report them","Ignore missing covariates","Prefer univariable analyses only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":658965,"s":"exam-bank","n":"153","q":"Which aspect is most important when choosing a figure type?","c":null,"o":["Aesthetics only","Match data type to visualization (e.g., proportions → bar/stacked; distributions → box/violin)","Use 3D by default","Random choice"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":482317,"s":"exam-bank","n":"154","q":"Which of the following strengthens a manuscript’s reproducibility?","c":null,"o":["Ambiguous protocols","Sharing a preregistered protocol and code","Hiding raw data","Using proprietary units"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":477496,"s":"exam-bank","n":"155","q":"Which belongs in the 'References' section?","c":null,"o":["Uncited background reading","Only works cited in the paper, formatted to style","Emails","Lab notebooks"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":980227,"s":"exam-bank","n":"156","q":"The 'Discussion' often begins by:","c":null,"o":["Repeating methods","Summarizing the principal findings","Introducing new results","Listing references"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":736461,"s":"exam-bank","n":"157","q":"Which statement about 'graph axes' is best?","c":null,"o":["Label with units and scales; avoid misleading truncations","Omit labels for simplicity","Use inconsistent scales across panels","Hide tick marks"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":497588,"s":"exam-bank","n":"158","q":"Which is an ethical way to handle gift authorship requests?","c":null,"o":["Add the name to appease supervisors","Decline and adhere to authorship criteria","Swap authorship for citations","Ignore criteria"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":459931,"s":"exam-bank","n":"159","q":"Which is most appropriate for reporting participant characteristics?","c":null,"o":["Omit the table","Provide a baseline table with relevant descriptive statistics","Only report p-values","Use text only"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":446130,"s":"exam-bank","n":"160","q":"When citing multiple sources for the same statement in author–year style, you should:","c":null,"o":["Cite only one","List citations within the same parentheses separated by semicolons","Cite in footnotes only","Omit years"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":521009,"s":"exam-bank","n":"161","q":"Which of the following should be avoided in Results?","c":null,"o":["Neutral reporting of findings","Subjective interpretation","Point estimates with intervals","Tables and figures"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":287557,"s":"exam-bank","n":"162","q":"Which is the best way to handle outliers?","c":null,"o":["Remove without explanation","Predefine criteria and report handling transparently","Always keep them","Ignore their impact"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":801610,"s":"exam-bank","n":"163","q":"Which belongs in 'Conflicts of Interest' disclosure?","c":null,"o":["Unrelated hobbies","Financial or personal relationships that could influence the work","Statistical tests used","Ethics approval numbers"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":687279,"s":"exam-bank","n":"164","q":"Which is correct about 'hyphens vs en dashes'?","c":null,"o":["Use hyphens for ranges","Use en dashes for numeric ranges (e.g., 2019–2024) per style","They are interchangeable","Avoid both"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":608846,"s":"exam-bank","n":"165","q":"Selecting 'colorblind-friendly' palettes is important because:","c":null,"o":["It increases file size","It improves accessibility and interpretability","It reduces clarity","It is optional for science"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":239775,"s":"exam-bank","n":"166","q":"Which is an appropriate way to refer to participants?","c":null,"o":["Use respectful, person-first language as appropriate","Use stigmatizing labels","Use stereotypes","Avoid descriptions"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":518621,"s":"exam-bank","n":"167","q":"A 'corrigendum' generally refers to:","c":null,"o":["Author-initiated correction after publication","Retraction for misconduct","Editorial commentary","Peer review decision"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":264219,"s":"exam-bank","n":"168","q":"Which is most appropriate for version control of analyses?","c":null,"o":["Manual copying of files","Using a VCS like Git with commits and tags","Editing over email","Saving only final results"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · Multiple choice","l":3},{"i":838425,"s":"exam-bank","n":"169","q":"In the IMRaD structure, 'Discussion' typically interprets findings and relates them to prior work.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":390843,"s":"exam-bank","n":"170","q":"The Abstract should usually present detailed raw data tables.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":931931,"s":"exam-bank","n":"171","q":"Using another author's words without quotation marks and citation is plagiarism.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":669199,"s":"exam-bank","n":"172","q":"Self-plagiarism can include reusing one's own text without disclosure.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":568666,"s":"exam-bank","n":"173","q":"The Methods section is commonly written in the future tense.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":459348,"s":"exam-bank","n":"174","q":"PRISMA is used to report randomized trials.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":651492,"s":"exam-bank","n":"175","q":"CONSORT guidelines apply primarily to randomized controlled trials.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":765633,"s":"exam-bank","n":"176","q":"A DOI provides a persistent identifier for digital objects such as articles and datasets.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":550602,"s":"exam-bank","n":"177","q":"Keywords are primarily decorative and do not affect discoverability.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":749725,"s":"exam-bank","n":"178","q":"An effective title is concise and informative.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":317413,"s":"exam-bank","n":"179","q":"Figures should always be embedded as low-resolution images to reduce file size.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":527452,"s":"exam-bank","n":"180","q":"Conflict of interest disclosures help readers assess potential biases.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":145434,"s":"exam-bank","n":"181","q":"It is acceptable to submit the same manuscript to two journals at the same time.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":799729,"s":"exam-bank","n":"182","q":"Green open access typically involves self-archiving a version of the manuscript.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":383235,"s":"exam-bank","n":"183","q":"A structured abstract often includes subheadings like Methods and Results.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":950927,"s":"exam-bank","n":"184","q":"Hedging language such as 'may suggest' is often appropriate in scientific writing.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":306945,"s":"exam-bank","n":"185","q":"All references that were read must appear in the reference list, even if not cited.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":419826,"s":"exam-bank","n":"186","q":"Error bars commonly represent a measure of variability such as SD or SEM.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":118663,"s":"exam-bank","n":"187","q":"Ethics approval is unnecessary for studies involving human participants.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":137734,"s":"exam-bank","n":"188","q":"Blinding helps reduce bias in trials.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":822875,"s":"exam-bank","n":"189","q":"Effect size quantifies the magnitude of an effect.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":666683,"s":"exam-bank","n":"190","q":"A p-value of 0.000 should be reported as p=0.000.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":703641,"s":"exam-bank","n":"191","q":"Confidence intervals communicate the precision of an estimate.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":378168,"s":"exam-bank","n":"192","q":"The Discussion section should introduce new primary results.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":615574,"s":"exam-bank","n":"193","q":"Preprints are the final, peer-reviewed versions of articles.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":392861,"s":"exam-bank","n":"194","q":"Authorship should reflect substantial contributions and accountability.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":994391,"s":"exam-bank","n":"195","q":"A cover letter should explain how the manuscript fits the journal’s scope.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":731784,"s":"exam-bank","n":"196","q":"'Salami slicing' refers to combining multiple studies into one paper.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":996166,"s":"exam-bank","n":"197","q":"Randomization enhances internal validity.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":460329,"s":"exam-bank","n":"198","q":"Selective reporting of positive results is a form of publication bias.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":829010,"s":"exam-bank","n":"199","q":"A data availability statement can improve reproducibility.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":380309,"s":"exam-bank","n":"200","q":"Citing the original (primary) source is preferred over citing secondary summaries.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":180726,"s":"exam-bank","n":"201","q":"All journals use the same reference style.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":949778,"s":"exam-bank","n":"202","q":"ORCID iDs help disambiguate authors with similar names.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":751961,"s":"exam-bank","n":"203","q":"Including units on graph axes is unnecessary if described in the caption.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":230218,"s":"exam-bank","n":"204","q":"Limitations should be acknowledged and their impact discussed.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":276390,"s":"exam-bank","n":"205","q":"Forest plots are commonly used in meta-analyses.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":329664,"s":"exam-bank","n":"206","q":"The Introduction should end with clearly stated aims or hypotheses.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":128702,"s":"exam-bank","n":"207","q":"The Results section should emphasize interpretation over reporting.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":498998,"s":"exam-bank","n":"208","q":"Data and code sharing can facilitate reproducibility.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":123710,"s":"exam-bank","n":"209","q":"Using respectful, person-first language is recommended when describing participants.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":441165,"s":"exam-bank","n":"210","q":"Predatory journals often promise unrealistically fast acceptance.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":883821,"s":"exam-bank","n":"211","q":"A corrigendum is a type of post-publication correction.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":807735,"s":"exam-bank","n":"212","q":"It is acceptable to change statistical tests after seeing the results without disclosure.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":535497,"s":"exam-bank","n":"213","q":"Trial registration numbers are commonly reported in the Abstract and Methods.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":868072,"s":"exam-bank","n":"214","q":"Graphical abstracts replace the text abstract entirely.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":380347,"s":"exam-bank","n":"215","q":"In author–year citation styles, 'et al.' means 'and others'.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":324624,"s":"exam-bank","n":"216","q":"The Acknowledgments section is used to thank contributors who do not meet authorship criteria.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":238456,"s":"exam-bank","n":"217","q":"Replication uses the same data and code as the original study.","c":null,"o":["True","False"],"a":1,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":850363,"s":"exam-bank","n":"218","q":"Reproducibility uses the same data and code to obtain the same results.","c":null,"o":["True","False"],"a":0,"t":null,"e":"Answer as given in the source file; check it against your lecture.","note":null,"img":null,"src":"Exam bank · True / False","l":3},{"i":785250,"s":"lec-1","n":"1","q":"How many basics does the Chapter 1 slides list for scientific writing?","c":null,"o":["Five","Eight","Ten","Twelve"],"a":2,"t":null,"e":"The slides are titled '10 Basics'.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":2,"slL":1,"slp":2},{"i":252997,"s":"lec-1","n":"2","q":"Which is the LAST of the 10 basics?","c":null,"o":["Credit sources adequately","Revise, revise, revise","Write readably","Keep your audience in mind"],"a":1,"t":null,"e":"Basic 10 is 'Revise, revise, revise'.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":2,"slL":1,"slp":2},{"i":915429,"s":"lec-1","n":"3","q":"According to basic 1, the desirable impression a reader should get is that the material is:","c":null,"o":["Clear and interesting","Written by someone more intelligent than them","Full of rare words","As long as possible"],"a":0,"t":null,"e":"Basic 1: write to communicate, not to impress.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":3,"slL":1,"slp":3},{"i":929415,"s":"lec-1","n":"4","q":"Good writing is described as largely:","c":null,"o":["Invisible writing","Decorative writing","Poetic writing","Fast writing"],"a":0,"t":null,"e":"The slide says good writing is largely 'invisible writing'.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":3,"slL":1,"slp":3},{"i":116737,"s":"lec-1","n":"5","q":"Basic 1 says to write:","c":null,"o":["To impress, not to communicate","To communicate, not to impress","To confuse the reviewer","Only for experts"],"a":1,"t":null,"e":"Basic 1: Write to communicate, not to impress.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":3,"slL":1,"slp":3},{"i":184630,"s":"lec-1","n":"6","q":"Basic 2 says that following the instructions is a guideline that is:","c":null,"o":["Often ignored, although it should not be","Never needed","Only for students","Optional for journals"],"a":0,"t":null,"e":"The slide says this guideline is surprisingly often ignored.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":4,"slL":1,"slp":4},{"i":389514,"s":"lec-1","n":"7","q":"A good practice for following instructions is to follow:","c":null,"o":["A journal's instructions as if you were submitting your paper","Any format you like","Only the title rules","Your friend's format"],"a":0,"t":null,"e":"The slide recommends following a journal's instructions as if submitting.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":4,"slL":1,"slp":4},{"i":323470,"s":"lec-1","n":"8","q":"Basic 3 says good scientific writing is largely a matter of:","c":null,"o":["Imitation of good models","Luck","Long sentences","Memorising dictionaries"],"a":0,"t":null,"e":"Basic 3: use good models; writing is largely imitation.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":5,"slL":1,"slp":5},{"i":868989,"s":"lec-1","n":"9","q":"Which are suggested as possible partial models?","c":null,"o":["Opinion pieces and review articles in general medical journals","Social media posts","Advertisements","Text messages"],"a":0,"t":null,"e":"The slide names opinion pieces and review articles, e.g. in the New England Journal of Medicine.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":5,"slL":1,"slp":5},{"i":575940,"s":"lec-1","n":"10","q":"Basic 4 says an article can be no better than:","c":null,"o":["The information gathered","The font used","The title length","The number of authors"],"a":0,"t":null,"e":"Basic 4: gather plenty of suitable information.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":6,"slL":1,"slp":6},{"i":762270,"s":"lec-1","n":"11","q":"Which skill does basic 4 call important?","c":null,"o":["Good literature searching skills","Fast typing","Drawing","Public speaking"],"a":0,"t":null,"e":"The slide stresses literature searching skills.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":6,"slL":1,"slp":6},{"i":765446,"s":"lec-1","n":"12","q":"Why should you note the sources of information as you gather it?","c":null,"o":["To avoid problems later","To make the paper longer","To hide the sources","It is not needed"],"a":0,"t":null,"e":"The slide says to note sources to avoid problems later.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":6,"slL":1,"slp":6},{"i":318259,"s":"lec-1","n":"13","q":"Robert A. Day is quoted as saying the preparation of a scientific paper has less to do with literary skill than with:","c":null,"o":["Organization","Vocabulary","Handwriting","Humour"],"a":0,"t":null,"e":"Basic 5: organize the information carefully.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":7,"slL":1,"slp":7},{"i":534463,"s":"lec-1","n":"14","q":"Time invested in organizing the information:","c":null,"o":["Can save much time later","Is wasted","Should be avoided","Only matters for books"],"a":0,"t":null,"e":"Basic 5 says it can save much time later.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":7,"slL":1,"slp":7},{"i":618643,"s":"lec-1","n":"15","q":"Basic 6 suggests you:","c":null,"o":["Block out times for writing, ideally regularly scheduled","Write only the night before the deadline","Write only when inspired","Never schedule writing"],"a":0,"t":null,"e":"Basic 6: set aside blocks of time for writing.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":8,"slL":1,"slp":8},{"i":733137,"s":"lec-1","n":"16","q":"When should you choose your writing times, according to basic 6?","c":null,"o":["When you tend to function best","When you are most tired","Randomly","Only on weekends"],"a":0,"t":null,"e":"The slide says to choose times according to when you function best.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":8,"slL":1,"slp":8},{"i":596762,"s":"lec-1","n":"17","q":"Basic 7 says to gear the content to the readers':","c":null,"o":["Knowledge and interests","Age","Nationality","Handwriting"],"a":0,"t":null,"e":"Basic 7: keep your audience in mind.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":9,"slL":1,"slp":9},{"i":275836,"s":"lec-1","n":"18","q":"Under basic 8 (write readably), you should generally AVOID:","c":null,"o":["Very long paragraphs and very long sentences","Headings","Bullets","Easy-to-understand graphics"],"a":0,"t":null,"e":"The slide lists very long paragraphs and sentences as things to avoid.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":10,"slL":1,"slp":10},{"i":107373,"s":"lec-1","n":"19","q":"Which tools does basic 8 suggest using to help readability?","c":null,"o":["Headings, bullets, italics and boldface (not overused), simple graphics","Only long paragraphs","Only footnotes","Capital letters everywhere"],"a":0,"t":null,"e":"These are the tools listed on slide 10.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":10,"slL":1,"slp":10},{"i":590327,"s":"lec-1","n":"20","q":"Rewriting 'at this point in time' to a shorter phrase is an example of:","c":null,"o":["Condensing wordy phrases","Adding references","Using passive voice","Making a title"],"a":0,"t":null,"e":"Slide 11 shows condensing wordy phrases, e.g. 'at this point in time' becomes 'now'.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":11,"slL":1,"slp":11},{"i":273120,"s":"lec-1","n":"21","q":"'Red in color' is an example of:","c":null,"o":["Needless words that can be deleted","A good simple phrase","A citation","A heading"],"a":0,"t":null,"e":"Slide 11 lists it under 'delete needless words' (it becomes 'red').","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":11,"slL":1,"slp":11},{"i":876563,"s":"lec-1","n":"22","q":"When using others' words that are short, you should:","c":null,"o":["Put them in quotation marks and cite the source","Copy them without marks","Change one word only","Hide the source"],"a":0,"t":null,"e":"Basic 9: quote short material and cite.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":12,"slL":1,"slp":12},{"i":470137,"s":"lec-1","n":"23","q":"When using others' words that are long, you should:","c":null,"o":["Indent them and cite the source","Use them with no citation","Shrink the font","Put them in the title"],"a":0,"t":null,"e":"Basic 9: indent long material and cite the source.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":12,"slL":1,"slp":12},{"i":500615,"s":"lec-1","n":"24","q":"You should cite the source if a fact or idea:","c":null,"o":["Isn't your own and isn't common knowledge","Is your own","Is common knowledge","Is in the title"],"a":0,"t":null,"e":"Basic 9 says cite when it isn't yours and isn't common knowledge.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":12,"slL":1,"slp":12},{"i":517939,"s":"lec-1","n":"25","q":"Basic 9 says to follow instructions for citing sources in text by:","c":null,"o":["Name and date or by number","Page colour","Random symbols","Author's age"],"a":0,"t":null,"e":"Slide 13: in-text citing by name and date or by number, plus the reference list.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":13,"slL":1,"slp":13},{"i":561502,"s":"lec-1","n":"26","q":"In revising (basic 10), you should make good use of:","c":null,"o":["Feedback from others","Only your own opinion","Auto-delete","Longer sentences"],"a":0,"t":null,"e":"Slide 15 says to use feedback from others when revising.","note":null,"img":null,"src":"Written for you · Chapter 1","l":1,"sl":15,"slL":1,"slp":15}],"img":{},"slides":{},"idmap":{}};
+const QS = DATA.qs, SETS = DATA.sets, LECTS = DATA.lects, IMG = DATA.img || {};
+const KEY = "ron_sw_bank_all_v1";
+const byId = {}; QS.forEach(q => byId[q.i] = q);
+const setById = {}; SETS.forEach(s => setById[s.id] = s);
+
+function load(){
+  let s = null;
+  try{ s = JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+  if(!s || !s.progress) return {progress:{}, lastKey:null};
+  const M = (typeof DATA !== "undefined" && DATA.idmap) ? DATA.idmap : {};
+  Object.keys(s.progress).forEach(k => {
+    const p = s.progress[k]; if(!p) return;
+    if(Array.isArray(p.qids)) p.qids = p.qids.map(i => (M[i] != null ? M[i] : i));
+    const r = {};
+    Object.keys(p.res || {}).forEach(i => { r[(M[i] != null ? M[i] : i)] = p.res[i]; });
+    p.res = r;
+    const pk = {};
+    Object.keys(p.pick || {}).forEach(i => { pk[(M[i] != null ? M[i] : i)] = p.pick[i]; });
+    p.pick = pk;
+  });
+  try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){}
+  return s;
+}
+let store = load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+
+const OK = ["صح يا رون 👏","تمام كده 💗","برافو، صح","أيوه كده بالظبط 🌸","صح صح، كملي","حلو أوي، صح"];
+const NO = ["لأ مش دي","غلط يا رون","مش صح، بصي على اللي بالأخضر","لأ خالص، شوفي الصح","مش المرة دي"];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+const letter = i => "ABCDEFG"[i];
+const isAr = s => /[\u0600-\u06FF]/.test(String(s||""));
+const app = () => document.getElementById("app");
+
+function qidsForSet(id){ return QS.filter(q => q.s === id).map(q => q.i); }
+function qidsForGroup(g){ return QS.filter(q => setById[q.s].grp === g).map(q => q.i); }
+function qidsForLecture(n){
+  const seen = {}; const out = [];
+  QS.forEach(q => {
+    if(q.l !== n) return;
+    const sig = String(q.q||"").toLowerCase().replace(/\s+/g," ") + "|" + (q.o||[]).join("|").toLowerCase() + "|" + String(q.c||"").toLowerCase();
+    if(seen[sig]) return;
+    seen[sig] = 1; out.push(q.i);
+  });
+  return out;
+}
+function allQids(){ return QS.map(q => q.i); }
+
+const GROUPS = [
+  {key:"exam", name:"My exam bank", all:"All from the exam bank", note:"the Scientific Writing exam bank on your study site"},
+  {key:"lec", name:"Written from the book", all:"All of these", note:"Chapter 1, with the slide pinned"}
+];
+
+/* ------------------------------------------------------------------ home */
+let RM = null;
+function resultMap(){
+  const m = {};
+  Object.keys(store.progress).forEach(k => {
+    const p = store.progress[k];
+    if(!p || !p.res || !p.qids) return;
+    p.qids.forEach(id => {
+      if(Object.prototype.hasOwnProperty.call(p.res, id)) m[id] = p.res[id];
+    });
+  });
+  return m;
+}
+function statsFor(ids){
+  if(!RM) RM = resultMap();
+  let right = 0, wrong = 0, done = 0;
+  ids.forEach(id => {
+    if(Object.prototype.hasOwnProperty.call(RM, id)){ done++; if(RM[id]) right++; else wrong++; }
+  });
+  return {right, wrong, done, total: ids.length};
+}
+function statBar(st){
+  if(!st.done) return "";
+  const ok = st.total ? (st.right / st.total * 100) : 0;
+  const no = st.total ? (st.wrong / st.total * 100) : 0;
+  return `<span class="pbar"><i class="ok" style="width:${ok}%"></i><i class="no" style="width:${no}%"></i></span>`;
+}
+function statText(st, big){
+  if(!st.done) return "";
+  return `<span class="dd"><span class="okc">${st.right} correct</span> · <span class="noc">${st.wrong} wrong</span> · ${st.done} of ${st.total} answered</span>`;
+}
+function rowFor(key, title, sub, ids, progKey){
+  const st = statsFor(ids);
+  const p = store.progress[progKey];
+  const pill = st.done ? `${st.done}/${st.total}` : st.total;
+  return `<button class="row" onclick="startSet('${key}')">
+    <span><span class="t">${esc(title)}</span>${sub?`<span class="s">${esc(sub)}</span>`:""}
+    ${statText(st)}${statBar(st)}</span>
+    <span class="count${(p&&!p.done)?' done':''}">${pill}</span></button>`;
+}
+function renderHome(){
+  RM = resultMap();
+  const total = QS.length;
+  const all = statsFor(allQids());
+  let h = `
+  <div class="brand">
+    <div class="logo">RON</div>
+    <div>
+      <h1>Scientific Writing</h1>
+      <div class="sub">${total} questions · the exam bank from your study site plus the questions written from the book's Chapter 1</div>
+    </div>
+  </div>
+  <div class="panel">
+    <span class="dt" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+      <span>Everything</span><span class="dn">${all.done} of ${all.total}</span></span>
+    <span class="dd"><span class="okc">${all.right} correct</span> · <span class="noc">${all.wrong} wrong</span> · ${all.done} of ${all.total} answered</span>
+    ${statBar(all)}
+  </div>`;
+
+  const last = store.lastKey && store.progress[store.lastKey];
+  if(last && last.i < last.qids.length && !last.done){
+    h += `<div class="cards" style="margin:14px 0 4px">
+      <button class="row primary" onclick="resume('${last.key}')">
+        <span><span class="t">Continue where I stopped</span>
+        <span class="s">${esc(last.title)}</span></span>
+        <span class="count">${last.i} / ${last.qids.length}</span>
+      </button></div>`;
+  }
+
+  const wrongAll = allWrongIds();
+  if(wrongAll.length){
+    h += `<div class="cards" style="margin:14px 0 4px">
+      <button class="row primary" onclick="startMistakes('all')">
+        <span><span class="t">My mistakes</span>
+        <span class="s">only the questions you got wrong, with the right answer and why</span></span>
+        <span class="count">${wrongAll.length}</span>
+      </button></div>`;
+  }
+
+  h += `<h2 class="sec">Where to start</h2><div class="doors">
+    <button class="door" onclick="renderBank('lec')">
+      <span class="dt">By lecture <span class="dn">${statsFor(QS.filter(q => q.l).map(q => q.i)).done}/${statsFor(QS.filter(q => q.l).map(q => q.i)).total}</span></span>
+      <span class="dd">Chapter 1 and the exam bank</span></button>`;
+  GROUPS.forEach(g => {
+    const gids = qidsForGroup(g.key);
+    if(!gids.length) return;
+    const st = statsFor(gids);
+    h += `<button class="door" onclick="renderBank('${g.key}')">
+      <span class="dt">${g.name} <span class="dn">${st.done}/${st.total}</span></span>
+      <span class="dd">${esc(g.note)}</span>
+      ${statText(st)}${statBar(st)}</button>`;
+  });
+  h += `</div>`;
+
+  // every section she has answered, so nothing she did is out of sight
+  const saved = Object.keys(store.progress).filter(k => {
+    const p = store.progress[k]; return p && p.res && Object.keys(p.res).length > 0 && k !== "mix:all";
+  }).map(k => ({k, p: store.progress[k], n: countAnswered(k, (store.progress[k].qids || []).filter(id => byId[id]))}))
+    .sort((a,b) => b.n - a.n).slice(0,6);
+  if(saved.length){
+    h += `<div class="cards" style="margin-top:18px"><div class="tip" style="border:0;padding:0 0 6px"><b>Your saved work</b> - every section you have answered, newest first</div>`;
+    saved.forEach(({k, p, n}) => {
+      h += `<button class="row ghost" onclick="resume('${k}')">
+        <span><span class="t">${esc(p.title || k)}</span><span class="s">${n} answered - continue where you stopped</span></span>
+        <span class="count">${p.done ? "done" : (p.i + 1) + "/" + p.qids.length}</span></button>`;
+    });
+    h += `</div>`;
+  }
+  const mixp = store.progress["mix:all"];
+  h += `<div class="cards" style="margin-top:18px">
+      <button class="row ghost" onclick="startSet('mix:all')">
+        <span><span class="t">Everything, mixed</span><span class="s">All ${total} questions shuffled together</span></span>
+        <span class="count">${(mixp&&!mixp.done)?mixp.i+"/"+mixp.qids.length:total}</span></button>
+      <button class="row ghost" onclick="resetAll()">
+        <span><span class="t">Reset my progress</span><span class="s">Clears every bank and starts fresh</span></span>
+        <span class="count">↺</span></button>
+    </div>
+    <div class="tip"><span class="flower">🌸</span> Your progress is saved on this phone.<br>Questions come from the Scientific Writing exam bank on your study site and the questions written from the book's Chapter 1, each kept as its own section.<br>A question sits under a lecture only when its source names one; the rest say "Not from a lecture".<br>A grey note means the source was wrong or unclear there.</div>`;
+  app().innerHTML = h;
+  window.scrollTo(0,0);
+}
+
+function renderBank(key){
+  RM = resultMap();
+  let title, sub, body = "";
+  if(key === "lec"){
+    title = "By lecture";
+    sub = "Every question that belongs to a lecture or chapter";
+    body += `<div class="cards">`;
+    LECTS.forEach(L => {
+      const num = parseInt(L.id.slice(1), 10);
+      const ids = qidsForLecture(num); if(!ids.length) return;
+      body += rowFor("lec:" + num, L.name, L.sub, ids, "lec:" + num);
+    });
+    body += `</div>`;
+  } else {
+    const g = GROUPS.find(x => x.key === key);
+    if(!g){ renderHome(); return; }
+    const gids = qidsForGroup(key);
+    title = g.name;
+    sub = g.note;
+    body += `<div class="cards">${rowFor("grp:" + key, g.all, gids.length + " questions", gids, "grp:" + key)}`;
+    SETS.filter(x => x.grp === key).forEach(st => {
+      const ids = qidsForSet(st.id); if(!ids.length) return;
+      body += rowFor("set:" + st.id, st.title, st.sub || "", ids, "set:" + st.id);
+    });
+    body += `</div>`;
+  }
+  app().innerHTML = `
+  <div class="crumb"><button onclick="renderHome()">← All banks</button></div>
+  <div class="brand" style="margin-bottom:6px"><div><h1>${esc(title)}</h1><div class="sub">${esc(sub)}</div></div></div>
+  ${body}`;
+  window.scrollTo(0,0);
+}
+/* ------------------------------------------------------------------ session */
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function baseOf(k){
+  const p = store.progress[k];
+  return (p && p.base) || k;
+}
+function mergedRes(base){
+  const out = {};
+  Object.keys(store.progress).forEach(k => {
+    const p = store.progress[k];
+    if(!p || !p.res) return;
+    if(((p.base) || k) !== base) return;
+    Object.keys(p.res).forEach(id => { out[id] = p.res[id]; });
+  });
+  return out;
+}
+function countAnswered(base, ids){
+  const m = mergedRes(base);
+  return ids.filter(id => Object.prototype.hasOwnProperty.call(m, id)).length;
+}
+function firstUnanswered(p){
+  for(let k = 0; k < p.qids.length; k++){
+    const id = p.qids[k];
+    if(!Object.prototype.hasOwnProperty.call(p.res, id)) return k;
+  }
+  return -1;
+}
+function startSet(key, force){
+  const ids = key === "mix:all" ? shuffle(allQids().slice())
+    : key.startsWith("lec:") ? qidsForLecture(parseInt(key.slice(4), 10))
+    : key.startsWith("grp:") ? qidsForGroup(key.slice(4))
+    : key.startsWith("set:") ? qidsForSet(key.slice(4))
+    : null;
+  if(!ids || !ids.length) return;
+  const prevN = countAnswered(key, ids);
+  if(prevN && !force){
+    const ok = confirm("You already answered " + prevN + " question(s) here. Press OK to start this section again (its answers will be replaced), or Cancel to carry on where you stopped.");
+    if(!ok){ resume(key); return; }
+  }
+  let title;
+  if(key === "mix:all") title = "Everything, mixed";
+  else if(key.startsWith("lec:")) title = (LECTS.find(l => l.id === "l" + key.slice(4)) || {}).name || "Lecture";
+  else if(key.startsWith("grp:")) title = (GROUPS.find(g => g.key === key.slice(4)) || {}).name || "Bank";
+  else title = (setById[key.slice(4)] || {}).title || "Set";
+  store.progress[key] = {key, base:key, qids:ids, i:0, res:{}, pick:{}, title, done:false};
+  store.lastKey = key; save(); renderQuiz();
+}
+function startRedo(){
+  const r = window.__redo; if(!r) return;
+  const base = r.base || store.lastKey;
+  const p = store.progress[base] || {key:base, base:base, qids:r.ids, i:0, res:{}, pick:{}, title:r.title, done:false};
+  p.key = base; p.base = base; p.qids = r.ids; p.i = 0; p.done = false;
+  p.title = p.title || r.title;
+  r.ids.forEach(id => { delete p.res[id]; delete p.pick[id]; });
+  store.progress[base] = p;
+  store.lastKey = base; save(); renderQuiz();
+}
+function resume(key){
+  store.lastKey = key;
+  const p = store.progress[key];
+  if(p){
+    const m = mergedRes(baseOf(key));
+    p.qids.forEach(id => {
+      if(!Object.prototype.hasOwnProperty.call(p.res, id) && Object.prototype.hasOwnProperty.call(m, id)) p.res[id] = m[id];
+    });
+    const k = firstUnanswered(p);
+    p.i = k >= 0 ? k : 0;
+  }
+  save(); renderQuiz();
+}
+function resetSection(){
+  const p = store.progress[store.lastKey]; if(!p) return;
+  if(!confirm("Reset this section? Every answer here will be cleared.")) return;
+  const base = p.base || "mix:all";
+  delete store.progress[p.key]; save(); startSet(base);
+}
+function resetAll(){
+  if(!confirm("Reset all progress? Every set will start from the beginning.")) return;
+  store = {progress:{}, lastKey:null}; save(); renderHome();
+}
+
+/* ------------------------------------------------------------------ mistakes */
+function wrongIdsFor(key){
+  const p = store.progress[key];
+  if(!p || !p.res) return [];
+  return p.qids.filter(id => p.res[id] === false);
+}
+function allWrongIds(){
+  const seen = {}; const out = [];
+  Object.keys(store.progress).forEach(k => {
+    const p = store.progress[k];
+    if(!p || !p.res) return;
+    if(k.indexOf('mistakes:') === 0) return;
+    p.qids.forEach(id => {
+      if(p.res[id] === false && !seen[id]){ seen[id] = 1; out.push(id); }
+    });
+  });
+  return out;
+}
+function isMistakesSession(k){ return typeof k === 'string' && k.indexOf('mistakes:') === 0; }
+function writeBackResult(id, correct){
+  Object.keys(store.progress).forEach(k => {
+    if(isMistakesSession(k)) return;
+    const p = store.progress[k];
+    if(p && p.res && Object.prototype.hasOwnProperty.call(p.res, id)) p.res[id] = correct;
+  });
+}
+function startMistakes(scope){
+  const ids = scope === 'all' ? allWrongIds() : wrongIdsFor(scope);
+  if(!ids.length){
+    app().innerHTML = `<div class="crumb"><button onclick="renderHome()">\u2190 All banks</button></div>
+      <div class="brand" style="margin-bottom:6px"><div><h1>My mistakes</h1>
+      <div class="sub">nothing here \u2014 every question you answered is correct</div></div></div>`;
+    window.scrollTo(0, 0);
+    return;
+  }
+  const p = scope === 'all' ? null : store.progress[scope];
+  const title = scope === 'all' ? "My mistakes" : ("Mistakes \u00b7 " + ((p && p.title) || "this section"));
+  const key = "mistakes:" + scope;
+  store.progress[key] = {key: key, base: key, qids: ids, i: 0, res: {}, pick: {}, title: title, done: false};
+  store.lastKey = key; save(); renderQuiz();
+}
+
+/* ------------------------------------------------------------------ quiz */
+function renderQuiz(){
+  const p = store.progress[store.lastKey];
+  if(!p){ renderHome(); return; }
+  if(p.i >= p.qids.length){ renderResults(p); return; }
+  const qid = p.qids[p.i], q = byId[qid];
+  if(!q){ p.i = Math.min(p.i + 1, p.qids.length); return renderQuiz(); }
+  const picked = p.pick[qid];
+  const hasRes = Object.prototype.hasOwnProperty.call(p.res, qid);
+  const isText = !q.o;
+  const answered = p.qids.filter(id => Object.prototype.hasOwnProperty.call(p.res, id)).length;
+  const right = p.qids.filter(id => p.res[id] === true).length;
+  const wrong = p.qids.filter(id => p.res[id] === false).length;
+
+  let h = `
+  <div class="qtop">
+    <button class="back" onclick="renderHome()" aria-label="Back">←</button>
+    <div class="bar"><i style="width:${Math.round((p.i + (hasRes?1:0))/p.qids.length*100)}%"></i></div>
+    <div class="qn">${p.i+1} / ${p.qids.length}</div>
+  </div>
+  <div class="live"><span class="okc">${right} correct</span> · <span class="noc">${wrong} wrong</span> · ${answered} of ${p.qids.length} answered</div>${p.restored ? `<div class="tip" style="margin:0 0 10px"><b>Note:</b> ${p.restored} answers in this section were restored by Instinct after a bug wiped them. They are marked correct, so the score here is not a true record.</div>` : ""}
+  <div class="card pad">
+    <div class="qhead"><span class="qnum">Q${esc(q.n)}</span><span class="srcchip">${esc(q.src)}</span>${q.sl ? `<button type="button" class="lecchip tap" onclick="var b=document.getElementById('sb'+${q.i});b.hidden=!b.hidden">Lecture ${q.slL} · slide ${q.sl} ▾</button>` : (q.l ? `<span class="lecchip">Lecture ${q.l}</span>` : `<span class="lecchip none">Not from a lecture</span>`)}</div>${q.sl ? `<div class="slidebox" id="sb${q.i}" hidden><div class="sbh">Lecture ${q.slL}, slide ${q.sl}${(DATA.slides && DATA.slides[q.slp]) ? " — " + esc(DATA.slides[q.slp]) : ""}</div><div class="sbn">This is the slide the question is pinned to. The deck itself is not published here.</div></div>` : ""}
+    <div class="qtext${isAr(q.q)?" ar":""}">${esc(q.q)}</div>
+    ${q.c ? `<pre class="code"><code>${esc(q.c)}</code></pre>` : ""}
+    ${q.img && IMG[q.img] ? `<img class="qimg" alt="Figure from the PDF" src="${IMG[q.img]}">` : ""}`;
+
+  if(!isText){
+    h += `<div class="opts">`;
+    q.o.forEach((opt, i) => {
+      let cls = "opt";
+      if(picked != null){
+        if(i === q.a) cls += " correct";
+        else if(i === picked) cls += " wrong";
+        else cls += " dim";
+        cls += " locked";
+      }
+      h += `<button class="${cls}" ${picked==null?`onclick="answer(${i})"`:"disabled"}>
+        <span class="k">${letter(i)}</span><span>${esc(opt)}</span></button>`;
+    });
+    h += `</div>`;
+    if(picked != null){
+      const good = picked === q.a;
+      h += `<div class="fb ${good?"good":"bad"}">
+        <div class="ar">${good ? pick(OK) : pick(NO)}</div>
+        <div class="ans${isAr(q.o[q.a])?" ar":""}"><b>Correct answer:</b> ${letter(q.a)}. ${esc(q.o[q.a])}</div>
+        ${q.e ? `<div class="exp">${esc(q.e)}</div>` : ""}
+        ${q.note ? `<div class="note">${esc(q.note)}</div>` : ""}
+      </div>`;
+    }
+  } else {
+    if(picked == null){
+      h += `<button class="reveal-btn" onclick="showText()">Show the answer</button>`;
+    } else {
+      h += `<div class="fb ${hasRes ? (p.res[qid] ? "good":"bad") : ""}">
+        <div class="ans${isAr(q.t)?" ar":""}" style="border:none;padding-top:0;margin-top:0"><b>Answer:</b><br>${esc(q.t).replace(/\n/g,"<br>")}</div>
+        ${q.note ? `<div class="note">${esc(q.note)}</div>` : ""}
+        ${!hasRes ? `<div class="ar" style="margin-top:11px">قارني إجابتك باللي فوق، جبتيها؟</div>
+          <div class="grade">
+            <button class="yes" onclick="gradeText(true)">جبتها ✓</button>
+            <button class="nope" onclick="gradeText(false)">غلطت ✗</button>
+          </div>` : `<div class="ar" style="margin-top:10px">${p.res[qid] ? pick(OK) : "خدي بالك منها المرة الجاية 💗"}</div>`}
+      </div>`;
+    }
+  }
+
+  if(hasRes){
+    const last = p.i + 1 >= p.qids.length;
+    h += `<button class="next" onclick="nextQ()">${last ? "See my score" : "Next question"}</button>`;
+  }
+  const secWrong = wrongIdsFor(store.lastKey);
+  if(secWrong.length){
+    h += `<button class="row ghost" style="margin-top:10px" onclick="startMistakes('${store.lastKey}')">
+      <span><span class="t">Mistakes in this section</span><span class="s">the ones you got wrong here, with the answer</span></span>
+      <span class="count">${secWrong.length}</span></button>`;
+  }
+  h += `<button class="row ghost" style="margin-top:10px" onclick="resetSection()">
+    <span><span class="t">Reset section</span><span class="s">Clear this section and start it again</span></span>
+    <span class="count">↺</span></button>`;
+  h += `</div>`;
+  app().innerHTML = h;
+  window.scrollTo(0,0);
+}
+
+function answer(i){
+  const p = store.progress[store.lastKey];
+  const qid = p.qids[p.i], q = byId[qid];
+  if(p.pick[qid] != null) return;
+  p.pick[qid] = i; p.res[qid] = (i === q.a);
+  if(isMistakesSession(store.lastKey)) writeBackResult(qid, i === q.a);
+  save(); renderQuiz();
+}
+function showText(){
+  const p = store.progress[store.lastKey]; const qid = p.qids[p.i];
+  p.pick[qid] = "shown"; save(); renderQuiz();
+}
+function gradeText(good){
+  const p = store.progress[store.lastKey]; const qid = p.qids[p.i];
+  p.res[qid] = !!good;
+  if(isMistakesSession(store.lastKey)) writeBackResult(qid, !!good);
+  save(); renderQuiz();
+}
+function nextQ(){
+  const p = store.progress[store.lastKey];
+  p.i = Math.min(p.i + 1, p.qids.length);
+  if(p.i >= p.qids.length) p.done = true;
+  save(); renderQuiz();
+}
+
+/* ------------------------------------------------------------------ results */
+function renderResults(p){
+  const total = p.qids.length;
+  const right = p.qids.filter(id => p.res[id] === true).length;
+  const wrong = p.qids.filter(id => p.res[id] !== true);
+  const pct = total ? Math.round(right/total*100) : 0;
+  let line;
+  if(pct === 100) line = "الفل مارك يا رون 🎉";
+  else if(pct >= 80) line = "ممتاز، كده تمام جداً 💗";
+  else if(pct >= 60) line = "حلو، بس لسه في حاجات ترجعي لها";
+  else if(pct >= 40) line = "محتاجة تراجعي المحاضرة دي تاني";
+  else line = "متزعليش، نرجع نعمل اللي غلط تاني 💪";
+
+  let h = `<div class="card">
+    <div class="score">
+      <div class="ring" style="--p:${pct}%"><span>${pct}%</span></div>
+      <div class="big">${right} <small>/ ${total}</small></div>
+      <div class="pct">${esc(p.title)}</div>
+      <div class="ar" style="margin-top:12px;font-size:17px">${line}</div>
+    </div></div>`;
+
+  if(wrong.length){
+    h += `<h2 class="sec">What I got wrong (${wrong.length})</h2><div>`;
+    wrong.forEach(id => {
+      const q = byId[id];
+      const mine = p.pick[id];
+      let mineTxt;
+      if(!q.o) mineTxt = "you marked this one as missed";
+      else if(mine == null || mine === "shown") mineTxt = "not answered";
+      else mineTxt = letter(mine) + ". " + q.o[mine];
+      const rightTxt = q.o ? letter(q.a) + ". " + q.o[q.a] : q.t.split("\n")[0];
+      h += `<div class="wrongitem">
+        <div class="qq">Q${esc(q.n)} · ${esc(q.src)}<br>${esc(q.q.length > 220 ? q.q.slice(0,220)+"…" : q.q)}</div>
+        <div class="mm">Your answer: <s>${esc(mineTxt)}</s><br>Correct: <b>${esc(rightTxt)}</b></div>
+      </div>`;
+    });
+    h += `</div>`;
+  } else {
+    h += `<div class="card pad" style="margin-top:14px"><div class="ar">مفيش ولا غلطة هنا 🌸</div></div>`;
+  }
+
+  window.__redo = {ids: wrong, title: "Redo — " + p.title, base: p.base || "all"};
+  h += `<div class="actions">
+    ${wrong.length ? `<button class="next" style="margin-top:0" onclick="startRedo()">Retry my ${wrong.length} mistakes</button>` : ""}
+    <button class="row" onclick="startSet('${(p.base || "mix:all")}')">
+      <span><span class="t">Start this set again</span><span class="s">From question 1</span></span><span class="count">↻</span></button>
+    <button class="row ghost" onclick="renderHome()">
+      <span><span class="t">Back to the banks</span></span><span class="count">←</span></button>
+  </div>`;
+  app().innerHTML = h;
+  window.scrollTo(0,0);
+}
+
+try{ renderHome(); }catch(e){ const el = document.getElementById("app"); if(el){ el.innerHTML = '<div class="panel"><span class="dd">The bank could not open your saved answers on this load. Reload the page.</span></div>'; } }
+</script>
+</body>
+</html>
